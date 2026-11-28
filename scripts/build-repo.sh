@@ -17,6 +17,17 @@ mkdir -p _site/debs
 cp "${debs[@]}" _site/debs/
 cd _site
 
+# トップページ (無いと https://…/リポジトリ名/ が 404 になる)
+cat > index.html <<HTML
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${REPO_NAME}</title>
+<h1>${REPO_NAME}</h1>
+<p>${REPO_DESC}</p>
+<p>Sileo / Zebra / Cydia のソースにこの URL を追加してください。</p>
+HTML
+
 # Packages (Filename は debs/xxx.deb の相対パス)。-m で複数バージョンも載せる
 dpkg-scanpackages -m debs /dev/null > Packages
 gzip  -9 -k -f Packages
